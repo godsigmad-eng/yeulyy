@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Lời tỏ tình 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 32px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .container {
+      margin-top: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background-color: #ff4d79;
+      color: white;
+    }
+
+    .no {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 5s linear infinite;
+      color: #ff4d79;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    img {
+      width: 200px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>KLy có yêu NNam thật lòng không ? 💖</h1>
+  <div class="container">
+    <img src="https://i.ibb.co/jTw2YkR/cute-bear.png" alt="cute bear">
+    <div class="buttons">
+      <button class="yes">Yes 💕</button>
+      <button class="no">No 🙈</button>
+    </div>
+  </div>
+  <div class="hearts"></div>
+
+  <!-- Nhạc nền -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const noBtn = document.querySelector(".no");
+    const container = document.querySelector(".buttons");
+    const yesBtn = document.querySelector(".yes");
+    const heartsContainer = document.querySelector(".hearts");
+
+    // Nút "No" chạy trốn
+    noBtn.addEventListener("mouseover", () => {
+      const containerWidth = container.offsetWidth;
+      const containerHeight = container.offsetHeight;
+
+      const x = Math.floor(Math.random() * (containerWidth - noBtn.offsetWidth));
+      const y = Math.floor(Math.random() * (containerHeight - noBtn.offsetHeight));
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // Nút "Yes" tạo tim bay
+    yesBtn.addEventListener("click", () => {
+      for (let i = 0; i < 20; i++) {
+        createHeart();
+      }
+      alert("Nam biết mà 🥰 Nam cũng yêu Ly lắm ❤️");
+    });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
